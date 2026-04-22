@@ -1,0 +1,82 @@
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        
+        body {
+            background: linear-gradient(to right, #dbeafe, #f0f9ff);
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        .card {
+            transition: 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card {
+            border-radius: 14px;
+            border: none;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .form-control:focus {
+            border-color: #1f6b9a;
+            box-shadow: 0 0 5px rgba(37, 161, 195, 0.62);
+        }
+
+
+
+        .btn-primary {
+            background-color: #1e3a8a;
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+            font-weight: 500;
+            transition: 0.2s;
+
+        }
+
+        .btn-primary:hover {
+            background-color: #162d6b;
+            transform: translateY(-1px);
+
+        }
+
+        .register-links a {
+            text-decoration: none;
+            margin-right: 10px;
+        }
+
+        .register-links a:hover {
+            
+            text-decoration: underline;
+        }
+
+        .navbar {
+            background-color: #1b3377;
+        }
+        .navbar-brand {
+            color: #f5f9ff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark py-3" style="background-color:#1b3377;">
+            <div class="container-fluid px-4" style="margin-right:50px; margin-left:100px;">
+
+                <span class="navbar-brand fs-3"><b>SmartCampus</b></span>
+
+            </div>
+        </nav>
+
+{% block content %}
+{% endblock %}
+</body>

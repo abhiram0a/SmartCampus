@@ -1,0 +1,40 @@
+{% extends 'accounts/a_base.html' %}
+
+
+{% block content %} 
+    <div class="container d-flex justify-content-center align-items-center" style="height: 85vh;">
+        
+        <div class="card login-card shadow-lg p-4" style="width: 400px;">
+            
+            <h3 class="text-center mb-4 fw-bold">Login</h3>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    {{ login_form.username }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    {{ login_form.password }}
+                </div>
+
+                <button class="btn btn-primary w-100 mt-2" type="submit">Login</button>
+            </form>
+
+            <hr>
+
+            <div class="text-center register-links">
+                <p class="mb-2 text-muted">New User?</p>
+                <a href="{% url 'student_register' %}">Student Register</a>
+                <a href="{% url 'teacher_register' %}">Teacher Register</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+{% endblock content %}
