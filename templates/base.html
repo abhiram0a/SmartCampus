@@ -68,7 +68,7 @@
   }
     .table td,
     .table th {
-        padding: 14px 16px;   /* increases row height */
+        padding: 14px 16px;   
         vertical-align: middle;
     }
    
@@ -91,9 +91,9 @@
           <li class="nav-item">
             <a class="nav-link fs-5" href="{% url 'student_dashboard' %}">Dashboard</a>
           </li>
-          <li class="nav-item">
+          {% comment %} <li class="nav-item">
             <a class="nav-link fs-5" href="{% url 'student_dashboard' %}">My Profile</a>
-          </li>
+          </li> {% endcomment %}
         {% elif request.user.role == "teacher" %}
           <li class="nav-item">
             <a class="nav-link fs-5" href="{% url 'teacher_dashboard' %}">Dashboard</a>

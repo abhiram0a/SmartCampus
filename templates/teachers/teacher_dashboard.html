@@ -9,12 +9,11 @@
     
 </body>
 <div class="container p-3">
-<h2>Welcome {{request.user.username}}</h2>    
-<hr>
-<br>
+    <h2>Welcome {{request.user.first_name}} {{requset.user.last_name}}</h2>    
+    <hr><br>
     <div class="card shadow-lg p-4" >
 
-        <h4>Students Details</h4>
+        <h4 class="text-center mb-5 fw-bold">Students Details</h4>
 
         <form method="GET" class="d-flex my-3 gap-2">
             <input class="form-control flex-grow-1" type="text" name="q" placeholder="Search student">
@@ -22,13 +21,48 @@
         </form>
 
         <table class="table table-hover table-light">
+            <tr>
+                <th>Full Name</th>
+                <th>Username</th>
+                <th>View Profile</th>
+            </tr>
             {%for s in students%}
             <tr>
-                <td>{{s.user.username}} - {{s.department.code}}</td>
+                <td>{{s.user.first_name}} {{s.user.last_name}}</td>
+                <td>{{s.user.username}}</td>
                 <td><a href="{% url 'student_detail' s.id %}" class="btn btn-outline-dark">View Full Profile</a></td>
             </tr>
             {%endfor%}
         </table>
     </div>
+{% if pending %}
+    <hr>
+    <div class="card shadow-lg p-4">
+        <h4 class="text-center mb-5 fw-bold">Pending Students</h4>
+        <table class="table table-hover table-light">
+            <tr>
+                <th>Full Name</th>
+                <th>Username</th>
+                <th>View Profile</th>
+                <th>Approve</th>
+                <th>Reject</th>
+            </tr>
+            {%for p in pending%}
+            <tr>
+                <td>{{p.user.first_name}}{{p.user.last_name}}</td>
+                <td>{{p.user.username}}</td>
+                <td><a href="{% url 'student_detail' p.id %}" class="btn btn-outline-dark">View Full Profile</a></td>
+                <td><a href="{% url 'approve_student' p.id %}" class="btn btn-outline-success">Approve</a></td>
+                <td><a href="{% url 'reject_student' p.id %}" class="btn btn-outline-danger">Reject</a></td>
+            </tr>
+            {%endfor%}
+        </table>
+    </div>
 </div>
+{% else %}
+   <div class="alert alert-success mt-3">
+       No pending students 🎉
+   </div>
+{% endif %}
+
 {% endblock %}

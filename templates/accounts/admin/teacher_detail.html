@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<head>
+    <style>
+        .card{
+            width: 1000px;    
+        }
+        .table td,
+        .table th {
+            padding: 20px 30px;
+            vertical-align: middle;
+        }
+        
+    </style>
+</head>
+
+<div class="container p-3 d-flex justify-content-center">
+
+    <div class="card shadow-lg p-4 " >
+        <h2 class="text-center mb-5 fw-bold">{{teacher.user.first_name}} {{teacher.user.last_name}}</h2>
+        <table class="table table-light">
+            <tr>
+                <td>Username</td>
+                <td>{{teacher.user.username}}</td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td>{{teacher.user.email}}</td>
+            </tr>
+            <tr>
+                <td>Department</td>
+                <td>{{teacher.department}} ({{teacher.department.code}})</td>
+            </tr>
+            <tr>
+                <td>Phone</td>
+                <td>{{teacher.phone}}</td>
+            </tr>
+            <tr>
+                <td>Qualification</td>
+                <td>{{teacher.qualification}}</td>
+            </tr>
+        </table>  
+    </div>
+</div>
+{% endblock %}

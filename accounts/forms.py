@@ -21,6 +21,18 @@ class UserForm(forms.ModelForm):
             'username': None, 
         }
 
+class UserUpdateForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ['first_name', 'last_name']
+
+        widgets = {
+            'first_name': forms.TextInput(attrs={'class': 'form-control'}),
+            'last_name': forms.TextInput(attrs={'class': 'form-control'}),
+        }
+
+
+
 
 class LoginForm(forms.Form):
     username= forms.CharField(max_length=25, widget=forms.TextInput(attrs={

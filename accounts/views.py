@@ -4,6 +4,12 @@ from django.shortcuts import render, redirect
 from teachers.forms import TeacherForm
 from .forms import LoginForm, UserForm
 from students.forms import StudentForm
+from core.forms import DepartmentForm
+from django.contrib.auth.decorators import login_required
+from core.models import *
+from students.models import *
+from teachers.models import *
+
 
 from django.contrib.auth import login, logout, authenticate
 
@@ -64,13 +70,20 @@ def login_view(request):
             user= authenticate(request, username=username, password=password)
             
             if user is not None:
+                
+                if user.is_superuser:
+                    login(request, user)
+                    return redirect('admin_dashboard')
+                
+                if user.role== "student" and not user.student_profile.is_approved:
+                        return HttpResponse("""<h1 style="font-size:50px; color:red;">Your account is not approved yet</h1><h2 style="font-size:30px;">Please wait for teacher approval.</h2>""")
                 login(request, user)
-                if user.role== "student":
+                
+                
+                if user.role=="student":
                     return redirect('student_dashboard')
                 elif user.role=="teacher":
                     return redirect('teacher_dashboard')
-                else:
-                    return redirect('admin:index')
             else:
                 return  HttpResponse("Invalid Credentials")
     else:
@@ -81,3 +94,62 @@ def login_view(request):
 def logout_view(request):
     logout(request)
     return redirect('login')
+
+
+
+@login_required
+def admin_dashboard(request):
+    if not request.user.is_superuser:
+        return redirect('login')
+    
+    students= Student.objects.all()
+    teachers= Teacher.objects.all()
+    departments= Department.objects.all()
+    
+    return render(request, 'accounts/admin/admin_dashboard.html', {'students':students, 'teachers':teachers, 'departments':departments})
+
+@login_required
+def delete_student(request, id):
+    student= Student.objects.get(id=id)
+    student.user.delete()
+    return redirect('admin_dashboard')
+
+@login_required
+def teacher_detail(request, id):
+    teacher= Teacher.objects.get(id=id)
+    return render (request, 'accounts/admin/teacher_detail.html', {'teacher':teacher})
+
+@login_required
+def delete_teacher(request, id):
+    teacher= Teacher.objects.get(id=id)
+    teacher.user.delete()
+    return redirect('admin_dashboard')
+
+@login_required
+def delete_department(request, id):
+    department= Department.objects.get(id=id)
+    department.delete()
+    return redirect('admin_dashboard')
+
+@login_required
+def edit_department(request, id):
+    department= Department.objects.get(id=id)
+    
+    if request.method=="POST":
+        department_form= DepartmentForm(request.POST, instance= department)
+        if department_form.is_valid():
+            department_form.save()
+            return redirect('admin_dashboard')    
+    else:
+        department_form= DepartmentForm(instance= department)
+        return render(request, 'accounts/admin/edit_department.html', {'department_form':department_form})
+    
+# @login_required
+# def add_department(request):
+#     if request.method=="POST":
+#         department_form= DepartmentForm(request.POST)
+#         if department_form.is_valid():
+#             department= department_form
+#             department.save()
+#             return redirect('admin_dashboard')
+#     else

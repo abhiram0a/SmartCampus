@@ -6,7 +6,7 @@ class TeacherForm(forms.ModelForm):
         model= Teacher
         fields= ['department', 'phone', 'qualification']
         widgets = {
-            'department': forms.TextInput(attrs={'class':'form-control', 'placeholder':'Department'}),
+            'department': forms.Select(attrs={'class':'form-control'}),
             'phone': forms.TextInput(attrs={'class':'form-control', 'placeholder':'Phone'}),
             'qualification': forms.TextInput(attrs={'class':'form-control', 'placeholder':'Qualification'}),
 
